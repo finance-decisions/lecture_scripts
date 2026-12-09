@@ -4064,6 +4064,114 @@ How It Works: Step by Step
 </ol>
 </div>
 </div>
+<h3 class="unnumbered">Where do the borrowed shares come from?</h3>
+<p>Usually from another client of your broker who holds the stock in a brokerage account. The broker lends you shares from that account, and the client typically does not even notice. They keep receiving their dividends, because <strong>you</strong> pay them in their place. If they sell their shares while you are still short, the broker either borrows replacement shares from someone else or forces you to <strong>close your position</strong> by buying the shares back in the market. This <strong>recall risk</strong> means a short seller can be pushed out of a position at a bad moment.</p>
+<p>The shares must be found <em>before</em> the sale. Selling shares you have not borrowed or arranged to borrow is called <strong>naked short selling</strong>. It is prohibited in the US by the SEC. In the EU, the Short Selling Regulation allows a short sale of shares only if the seller has already borrowed them, has agreed to borrow them, or has a third party confirm that they are located and reserved.</p>
+<h3 class="unnumbered">Cash flows: the mirror image of buying</h3>
+<p>Short selling reverses every cash flow of buying a stock. You receive the price today, you pay any dividends while the position is open, and you pay the price at the end to close it:</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><strong>Date 0</strong></th>
+<th style="text-align: center;"><strong>Date <i>t</i></strong></th>
+<th style="text-align: center;"><strong>Date 1</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Buying a stock</td>
+<td style="text-align: center;">−<i>P</i><sub>0</sub></td>
+<td style="text-align: center;">+<i>Div</i><sub><i>t</i></sub></td>
+<td style="text-align: center;">+<i>P</i><sub>1</sub></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Short selling a stock</td>
+<td style="text-align: center;">+<i>P</i><sub>0</sub></td>
+<td style="text-align: center;">−<i>Div</i><sub><i>t</i></sub></td>
+<td style="text-align: center;">−<i>P</i><sub>1</sub></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="l1-fig" style="margin:18px 0 8px">
+<svg viewBox="0 0 760 250" role="img" aria-label="Cash flows of a short sale: plus P0 at date 0 when the borrowed share is sold, minus the dividend at date t, minus P1 at date 1 when the share is bought back and returned" style="width:100%;max-width:760px;height:auto;font-family:inherit">
+  <defs>
+    <marker id="ss-up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--green)"/></marker>
+    <marker id="ss-dn" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--red)"/></marker>
+  </defs>
+  <!-- lender row -->
+  <rect x="250" y="8" width="260" height="34" rx="6" style="fill:var(--ice2);stroke:var(--line)"/>
+  <text x="380" y="30" text-anchor="middle" style="fill:var(--navy);font-size:14px;font-weight:700">Lender (another investor's account)</text>
+  <!-- event boxes -->
+  <g style="font-size:13px">
+    <rect x="40" y="70" width="170" height="52" rx="6" style="fill:var(--light);stroke:var(--line)"/>
+    <text x="125" y="91" text-anchor="middle" style="fill:var(--text)">Broker borrows a share</text>
+    <text x="125" y="109" text-anchor="middle" style="fill:var(--text)">and you sell it</text>
+    <rect x="295" y="70" width="170" height="52" rx="6" style="fill:var(--light);stroke:var(--line)"/>
+    <text x="380" y="91" text-anchor="middle" style="fill:var(--text)">You pay the dividend</text>
+    <text x="380" y="109" text-anchor="middle" style="fill:var(--text)">to the lender</text>
+    <rect x="550" y="70" width="170" height="52" rx="6" style="fill:var(--light);stroke:var(--line)"/>
+    <text x="635" y="91" text-anchor="middle" style="fill:var(--text)">You buy a share back</text>
+    <text x="635" y="109" text-anchor="middle" style="fill:var(--text)">and return it</text>
+  </g>
+  <!-- share movements to/from lender -->
+  <path d="M250,32 C180,32 125,45 125,66" style="fill:none;stroke:var(--mid);stroke-width:1.4;stroke-dasharray:4 3"/>
+  <path d="M380,66 L380,46" style="fill:none;stroke:var(--mid);stroke-width:1.4;stroke-dasharray:4 3"/>
+  <path d="M635,66 C635,45 580,32 512,32" style="fill:none;stroke:var(--mid);stroke-width:1.4;stroke-dasharray:4 3"/>
+  <text x="160" y="61" style="fill:var(--mid);font-size:11.5px">share lent</text>
+  <text x="388" y="60" style="fill:var(--mid);font-size:11.5px">dividend</text>
+  <text x="508" y="61" style="fill:var(--mid);font-size:11.5px">share returned</text>
+  <!-- time axis -->
+  <line x1="30" y1="190" x2="740" y2="190" style="stroke:var(--navy);stroke-width:2"/>
+  <g style="font-size:13px;font-weight:700;fill:var(--navy)">
+    <text x="125" y="244" text-anchor="middle">Date 0</text>
+    <text x="380" y="244" text-anchor="middle">Date t</text>
+    <text x="635" y="244" text-anchor="middle">Date 1</text>
+  </g>
+  <!-- cash-flow arrows -->
+  <line x1="125" y1="126" x2="125" y2="184" style="stroke:var(--green);stroke-width:2.4" marker-end="url(#ss-up)"/>
+  <line x1="380" y1="126" x2="380" y2="184" style="stroke:var(--red);stroke-width:2.4" marker-start="url(#ss-dn)"/>
+  <line x1="635" y1="126" x2="635" y2="184" style="stroke:var(--red);stroke-width:2.4" marker-start="url(#ss-dn)"/>
+  <g style="font-size:15px;font-weight:700">
+    <text x="125" y="214" text-anchor="middle" style="fill:var(--green)">+P<tspan dy="4" style="font-size:11px">0</tspan></text>
+    <text x="380" y="214" text-anchor="middle" style="fill:var(--red)">−Div<tspan dy="4" style="font-size:11px">t</tspan></text>
+    <text x="635" y="214" text-anchor="middle" style="fill:var(--red)">−P<tspan dy="4" style="font-size:11px">1</tspan></text>
+  </g>
+</svg>
+<figcaption style="font-size:.88rem;color:var(--mid);text-align:center">Cash flows of a short sale, seen from the short seller (green: money in, red: money out). <i>P</i><sub>0</sub> is the price when the share is sold, <i>P</i><sub>1</sub> the price when it is bought back, and <i>Div</i><sub><i>t</i></sub> any dividend paid in between. Adapted from Berk &amp; DeMarzo, <i>Corporate Finance</i>.</figcaption>
+</figure>
+<p>Because the cash flows are reversed, a short seller <strong>pays</strong> the stock's total return (price change plus dividends) to the lender instead of earning it. Example: you short a share at €40, it pays a €2 dividend, and you buy it back at €50. An investor who bought the share earned (50 − 40 + 2) / 40 = 30%. Your cash flows are +€40, −€2 and −€50, a loss of €12, which is exactly that 30% return on €40.</p>
+<div class="callout-note box-keybox">
+<div class="callout-title">
+When is a short sale attractive?
+</div>
+<div class="callout-body">
+<p>Shorting a stock means paying its return. If that return is expected to be <strong>lower</strong> than what you could earn on another investment with the <strong>same risk</strong>, paying it and putting the money to work elsewhere has a positive NPV. Investors who own such a stock simply sell it; investors who do not own it can still act on their view by shorting it.</p>
+</div>
+</div>
+<h3 class="unnumbered">Short interest: how much of a stock is sold short</h3>
+<p>The <strong>short interest</strong> of a stock is the number of its shares currently sold short, often quoted as a percentage of shares outstanding. High short interest shows that many investors are betting against the company.</p>
+<div class="callout-tip box-successbox">
+<div class="callout-title">
+Real-World Example: Washington Mutual (2008)
+</div>
+<div class="callout-body">
+<p>By July 2008, Washington Mutual was close to collapse because of its exposure to subprime mortgages, and its share price had already fallen by more than 90% over the previous year. Many investors still thought the stock was overpriced: its short interest exceeded <strong>500 million shares</strong>, more than <strong>half</strong> of all shares outstanding. The short sellers were proved right. In September 2008 Washington Mutual filed for bankruptcy, which is still the largest bank failure in US history.</p>
+</div>
+</div>
+<div class="callout-important box-warnbox">
+<div class="callout-title">
+Costs and Risks of Shorting
+</div>
+<div class="callout-body">
+<ul>
+<li><p><strong>Borrowing fee and collateral.</strong> The broker charges a fee for locating the shares and requires collateral (the margin). These costs are usually small, but they can become large when many investors want to short a stock and few shares are available to borrow.</p></li>
+<li><p><strong>Short squeeze.</strong> If the price suddenly rises, short sellers who want to limit their losses must buy the stock back to close their positions. Their buying pushes the price up even further, which forces more short sellers to buy.</p></li>
+</ul>
+</div>
+</div>
 </section>
 <section id="l2-news-hook-the-magnificent-7-short-episode-april-2024" class="level2" data-number="8.4">
 <h2 data-number="8.4"><span class="header-section-number">8.4</span> News hook: the “Magnificent 7” short episode (April 2024)</h2>
@@ -5982,6 +6090,7 @@ Questions
 <li><a href="#l4-the-small-cap-effect-size-premium"><span class="toc-section-number">3.5</span> The Small-Cap Effect (Size Premium)</a></li>
 <li><a href="#l4-momentum"><span class="toc-section-number">3.6</span> Momentum</a></li>
 <li><a href="#l4-speculative-bubbles-and-market-crashes"><span class="toc-section-number">3.7</span> Speculative Bubbles and Market Crashes</a></li>
+<li><a href="#l4-modern-anomalies"><span class="toc-section-number">3.8</span> Modern Anomalies: Meme Stocks, Short Squeezes, AI and Bitcoin</a></li>
 </ul></li>
 <li><a href="#l4-master-glossary">Master Glossary</a></li>
 <li><a href="#l4-references">References</a></li>
@@ -6580,6 +6689,47 @@ Three Facts to Keep in Mind About Anomalies
 </ol>
 </div>
 </div>
+<h3 class="unnumbered">A map of anomalies</h3>
+<p>Researchers have documented a whole “zoo” of anomalies. Most of them fall into one of five families. The sections below cover the most important ones in detail; the others are summarised here.</p>
+<div class="center">
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 35%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Family</strong></th>
+<th style="text-align: left;"><strong>Idea</strong></th>
+<th style="text-align: left;"><strong>Examples</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd"><td style="text-align: left;"><strong>Calendar</strong></td><td style="text-align: left;">Returns differ by day, month or season</td><td style="text-align: left;">Day-of-the-week, January effect, Halloween effect (“sell in May”), turn-of-the-year</td></tr>
+<tr class="even"><td style="text-align: left;"><strong>Cross-sectional</strong></td><td style="text-align: left;">Firm characteristics predict returns</td><td style="text-align: left;">Size, value (high book-to-market), low beta (betting against beta)</td></tr>
+<tr class="odd"><td style="text-align: left;"><strong>Event and information</strong></td><td style="text-align: left;">Prices adjust too slowly, or overshoot, after news</td><td style="text-align: left;">PEAD, long-run underperformance of acquiring firms after mergers, long-run underperformance of IPOs</td></tr>
+<tr class="even"><td style="text-align: left;"><strong>Sentiment and mood</strong></td><td style="text-align: left;">Investors’ mood moves prices</td><td style="text-align: left;">Weather and seasonal mood (SAD), the Super Bowl “indicator”, dot-com and meme-stock manias</td></tr>
+<tr class="odd"><td style="text-align: left;"><strong>Trading frictions</strong></td><td style="text-align: left;">Costs and constraints keep prices away from value</td><td style="text-align: left;">Liquidity premium, dividend-month premium, short squeezes, discounts and premiums of closed-end funds</td></tr>
+</tbody>
+</table>
+</div>
+<p>A few members of the zoo that are not covered in detail below:</p>
+<ul>
+<li><p><strong>Halloween effect (“sell in May and go away”):</strong> stock returns from November to April have historically been higher than from May to October, in many countries and over long periods.</p></li>
+<li><p><strong>Weather and seasonal mood:</strong> sunny days tend to come with slightly higher returns, and some studies link seasonal patterns in returns to <em>seasonal affective disorder</em> (SAD): shorter days in autumn may make investors more risk-averse. Later work questions how robust this evidence is.</p></li>
+<li><p><strong>Dividend-month premium:</strong> stocks tend to earn higher returns in months in which they are expected to pay a dividend, apparently because investors who want dividends buy them at that time.</p></li>
+<li><p><strong>Post-merger underperformance:</strong> acquiring firms tend to underperform in the years after a merger, suggesting that the market is too optimistic about mergers when they are announced.</p></li>
+<li><p><strong>The Super Bowl “indicator”:</strong> for years, US stocks rose when a team from the original NFL won the Super Bowl and fell when an AFL team won. Nobody believes the game moves the market: it is a reminder that if you test enough patterns, some will look significant purely by chance.</p></li>
+</ul>
+<div class="callout-important box-warnbox">
+<div class="callout-title">
+Real Anomaly, Missing Risk Factor, or Chance?
+</div>
+<div class="callout-body">
+<p>Before concluding that markets are inefficient, ask two questions. First, is the “abnormal” return compensation for a risk the model leaves out? Some researchers argue, for example, that the size and value effects largely disappear once firms’ leverage risk is taken into account. Second, is the pattern the result of <strong>data mining</strong>? The more patterns researchers test, the more of them will look significant by chance, and such patterns usually vanish out of sample.</p>
+</div>
+</div>
 </section>
 <section id="l4-post-earnings-announcement-drift-pead" class="level2" data-number="3.2">
 <h2 data-number="3.2"><span class="header-section-number">3.2</span> Post-Earnings Announcement Drift (PEAD)</h2>
@@ -6704,6 +6854,117 @@ The Leverage Constraint Argument
 <h3 class="unnumbered">The New-Issue Puzzle</h3>
 <p>IPO stocks tend to be <strong>underpriced</strong> on the first day of trading: on average they close significantly above their offer price (a phenomenon called <strong>IPO underpricing</strong>). However, over the following 3–5 years, IPO stocks tend to <strong>underperform</strong> comparable seasoned stocks. Investors who receive allocations at the offer price do well; those who buy on the secondary market at the first-day close tend to do poorly over the long run.</p>
 </section>
+</section>
+<section id="l4-modern-anomalies" class="level2" data-number="3.8">
+<h2 data-number="3.8"><span class="header-section-number">3.8</span> Modern Anomalies: Meme Stocks, Short Squeezes, AI and Bitcoin</h2>
+<p>The classic anomalies above are statistical patterns found in decades of data. Recent markets have produced a different kind of anomaly: dramatic episodes in which prices moved far away from any reasonable estimate of value, sometimes within days. To understand why these mispricings were not simply arbitraged away, we first need the idea of <strong>limits to arbitrage</strong>.</p>
+<section id="l4-limits-to-arbitrage" class="level3 unnumbered">
+<h3 class="unnumbered">Why mispricing can persist: limits to arbitrage</h3>
+<p>The EMH does not require every investor to be rational. It relies on <strong>arbitrageurs</strong>: if a stock is overpriced, they short it; if it is underpriced, they buy it, and their trades push the price back to value. Shleifer and Vishny (1997) point out that this safety net has holes:</p>
+<ul>
+<li><p><strong>Shorting is costly and risky.</strong> Short sellers pay borrowing fees, can be forced to return the shares at any time, and face unlimited losses (see Lecture 2, Section 8).</p></li>
+<li><p><strong>Noise-trader risk.</strong> A mispricing can become <em>larger</em> before it disappears. An arbitrageur who is right in the long run can be wiped out in the short run.</p></li>
+<li><p><strong>Limited capital and margin calls.</strong> Arbitrageurs work with borrowed money and outside capital. Losses trigger margin calls and withdrawals exactly when the opportunity is largest.</p></li>
+<li><p><strong>No conversion mechanism.</strong> Some securities cannot be exchanged for the assets they represent, so there is no direct trade that forces their prices together.</p></li>
+</ul>
+<p>Each of the following episodes is an example of one or more of these limits.</p>
+</section>
+<section id="l4-meme-stocks-gamestop" class="level3 unnumbered">
+<h3 class="unnumbered">Meme stocks: GameStop (January 2021)</h3>
+<p>GameStop, a US video-game retailer with shrinking store sales, was one of the most heavily shorted stocks in the market in early 2021. About <strong>140% of its free float</strong> had been sold short: some shares had been borrowed, sold, lent again and shorted a second time. Retail investors on the Reddit forum <em>r/wallstreetbets</em> noticed this and began buying the shares and short-dated call options together. The dealers who sold those call options hedged by buying shares as well, which added to the buying pressure.</p>
+<figure class="l1-fig" style="margin:16px 0 8px">
+<svg viewBox="0 0 560 285" role="img" aria-label="GameStop daily closing prices January to early February 2021: from 17.25 dollars on 4 January to 347.51 dollars on 27 January, then down to 53.50 dollars on 4 February" style="width:100%;max-width:600px;height:auto;font-family:inherit">
+<line x1="70" y1="250.0" x2="545" y2="250.0" style="stroke:var(--line);stroke-width:1"/><text x="62" y="254.0" text-anchor="end" style="fill:var(--mid);font-size:12px">$0</text><line x1="70" y1="191.7" x2="545" y2="191.7" style="stroke:var(--line);stroke-width:1"/><text x="62" y="195.7" text-anchor="end" style="fill:var(--mid);font-size:12px">$100</text><line x1="70" y1="133.3" x2="545" y2="133.3" style="stroke:var(--line);stroke-width:1"/><text x="62" y="137.3" text-anchor="end" style="fill:var(--mid);font-size:12px">$200</text><line x1="70" y1="75.0" x2="545" y2="75.0" style="stroke:var(--line);stroke-width:1"/><text x="62" y="79.0" text-anchor="end" style="fill:var(--mid);font-size:12px">$300</text>
+<line x1="70" y1="250" x2="545" y2="250" style="stroke:var(--mid);stroke-width:1.2"/>
+<text x="70.0" y="270" text-anchor="middle" style="fill:var(--mid);font-size:12px">4 Jan</text><text x="217.0" y="270" text-anchor="middle" style="fill:var(--mid);font-size:12px">13 Jan</text><text x="343.0" y="270" text-anchor="middle" style="fill:var(--mid);font-size:12px">22 Jan</text><text x="406.0" y="270" text-anchor="middle" style="fill:var(--mid);font-size:12px">27 Jan</text><text x="490.0" y="270" text-anchor="middle" style="fill:var(--mid);font-size:12px">2 Feb</text>
+<polyline points="70.0,239.9 217.0,231.7 343.0,212.1 364.0,205.2 385.0,163.7 406.0,47.3 427.0,137.1 448.0,60.4 469.0,118.8 490.0,197.5 532.0,218.8" style="fill:none;stroke:var(--red);stroke-width:2.6;stroke-linejoin:round"/>
+<circle cx="70.0" cy="239.9" r="3.2" style="fill:var(--red)"/><circle cx="217.0" cy="231.7" r="3.2" style="fill:var(--red)"/><circle cx="343.0" cy="212.1" r="3.2" style="fill:var(--red)"/><circle cx="364.0" cy="205.2" r="3.2" style="fill:var(--red)"/><circle cx="385.0" cy="163.7" r="3.2" style="fill:var(--red)"/><circle cx="406.0" cy="47.3" r="3.2" style="fill:var(--red)"/><circle cx="427.0" cy="137.1" r="3.2" style="fill:var(--red)"/><circle cx="448.0" cy="60.4" r="3.2" style="fill:var(--red)"/><circle cx="469.0" cy="118.8" r="3.2" style="fill:var(--red)"/><circle cx="490.0" cy="197.5" r="3.2" style="fill:var(--red)"/><circle cx="532.0" cy="218.8" r="3.2" style="fill:var(--red)"/>
+<text x="414.0" y="51.3" style="fill:var(--red);font-size:13px;font-weight:700">$347.51</text>
+<text x="76.0" y="231.9" style="fill:var(--text);font-size:12px">$17.25</text>
+</svg>
+<figcaption style="font-size:.88rem;color:var(--mid);text-align:center">GameStop daily closing prices, January to early February 2021 (before the 2022 four-for-one stock split).</figcaption>
+</figure>
+<p>The stock closed at <strong>$17.25</strong> at the start of January, rose to a close of <strong>$347.51</strong> on 27 January and hit an intraday high of <strong>$483</strong> on 28 January. Hedge fund Melvin Capital, one of the largest short sellers, lost 53% of its value in January and closed its position. On 28 January, the broker Robinhood restricted purchases of GameStop and other “meme stocks” such as AMC. Within a week, the price had fallen back below $100.</p>
+<div class="callout-note box-keybox">
+<div class="callout-title">
+Why GameStop Is an Anomaly
+</div>
+<div class="callout-body">
+<p>Nothing in GameStop’s business changed enough in three weeks to justify a twentyfold price increase. Under the EMH, arbitrageurs would short an overpriced stock until the price fell back. At GameStop, the arbitrageurs <strong>were</strong> the short sellers, and the rising price forced them to buy instead. This is noise-trader risk and the risk of shorting in their purest form.</p>
+</div>
+</div>
+</section>
+<section id="l4-short-squeezes-volkswagen" class="level3 unnumbered">
+<h3 class="unnumbered">Short squeezes: Volkswagen (October 2008)</h3>
+<p>A <strong>short squeeze</strong> happens when a rising price forces short sellers to buy back their shares, and their buying pushes the price up even further:</p>
+<figure class="l1-fig" style="margin:16px 0 8px">
+<svg viewBox="0 0 560 250" role="img" aria-label="Short squeeze feedback loop: price rises, short sellers face losses and margin calls, they buy back shares, the extra buying demand pushes the price up further" style="width:100%;max-width:560px;height:auto;font-family:inherit">
+<defs><marker id="sq-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--red)"/></marker></defs>
+<g style="font-size:13px">
+<rect x="200" y="10" width="160" height="46" rx="8" style="fill:var(--light);stroke:var(--navy)"/><text x="280" y="38" text-anchor="middle" style="fill:var(--text);font-weight:700">1. Price rises</text>
+<rect x="380" y="100" width="170" height="50" rx="8" style="fill:var(--light);stroke:var(--navy)"/><text x="465" y="121" text-anchor="middle" style="fill:var(--text)">2. Short sellers' losses</text><text x="465" y="139" text-anchor="middle" style="fill:var(--text)">grow; margin calls</text>
+<rect x="200" y="192" width="160" height="50" rx="8" style="fill:var(--light);stroke:var(--navy)"/><text x="280" y="213" text-anchor="middle" style="fill:var(--text)">3. Shorts buy back</text><text x="280" y="231" text-anchor="middle" style="fill:var(--text)">shares to close</text>
+<rect x="10" y="100" width="170" height="50" rx="8" style="fill:var(--light);stroke:var(--navy)"/><text x="95" y="121" text-anchor="middle" style="fill:var(--text)">4. Extra buying demand,</text><text x="95" y="139" text-anchor="middle" style="fill:var(--text)">few shares available</text>
+</g>
+<g style="fill:none;stroke:var(--red);stroke-width:2.2">
+<path d="M362,33 Q450,40 462,96" marker-end="url(#sq-a)"/>
+<path d="M462,152 Q450,210 364,216" marker-end="url(#sq-a)"/>
+<path d="M198,216 Q110,210 98,154" marker-end="url(#sq-a)"/>
+<path d="M98,98 Q110,40 196,33" marker-end="url(#sq-a)"/>
+</g>
+</svg>
+<figcaption style="font-size:.88rem;color:var(--mid);text-align:center">The feedback loop of a short squeeze: every round of forced buying pushes the price up and forces more short sellers to buy.</figcaption>
+</figure>
+<p>One of the most extreme squeezes in history took place in Germany. On Sunday, 26 October 2008, Porsche announced that it controlled <strong>74.1%</strong> of Volkswagen’s ordinary shares: 42.6% held directly and another 31.5% through cash-settled options. The state of Lower Saxony held about 20%, so only around <strong>6%</strong> of the shares were still freely traded. Many hedge funds had shorted VW, expecting its price to fall; suddenly, they needed to buy back more shares than were available.</p>
+<p>VW’s ordinary shares had closed at <strong>€211</strong> on Friday, 24 October. On Tuesday, 28 October, they traded above <strong>€1,000</strong>, and for a short time Volkswagen was the <strong>most valuable listed company in the world</strong>, worth more than ExxonMobil. Short sellers’ losses were estimated at more than €20 billion. Allen, Haas, Nowak and Tengulov (2021) show that the squeeze significantly impaired market efficiency and argue that it was a form of market manipulation.</p>
+</section>
+<section id="l4-ai-rational-repricing-or-bubble" class="level3 unnumbered">
+<h3 class="unnumbered">AI: rational repricing or a new bubble?</h3>
+<p>Since 2023, investor enthusiasm for artificial intelligence has driven a small number of companies to record valuations. On 29 October 2025, the chipmaker <strong>Nvidia</strong> became the first company in history worth more than <strong>$5 trillion</strong>. Whether this is a rational bet on future profits or a bubble is exactly the question the EMH cannot answer in advance. Two episodes are useful for discussing it.</p>
+<p><strong>The DeepSeek shock (27 January 2025).</strong> The Chinese start-up DeepSeek released AI models that performed close to leading US models but were reportedly far cheaper to train and run. On 27 January, Nvidia’s shares fell by about <strong>17%</strong>, wiping out roughly <strong>$590 billion</strong> of market value, the largest one-day loss for any company in history. Yet DeepSeek’s models and technical papers had been public for days. A semi-strong efficient market should have reacted as soon as the information appeared: the slow-then-sudden reaction looks more like a shift in sentiment than a careful update of expected cash flows.</p>
+<p><strong>The buzzword effect.</strong> Investors have repeatedly paid for a fashionable label rather than for a business. Cooper, Dimitrov and Rau (2001) find that firms which changed their name to a “.com” name in 1998–99 earned cumulative abnormal returns of about <strong>74%</strong> over the ten days around the announcement, even when the business itself did not change. In December 2017, Long Island Iced Tea Corp. renamed itself <strong>Long Blockchain Corp.</strong>, and its shares jumped by more than <strong>183%</strong> in one day while it continued to sell iced tea. The AI era has its own version: in March 2024, the SEC charged two investment advisers with “<strong>AI-washing</strong>”, that is, claiming to use artificial intelligence that they did not actually use.</p>
+<div class="callout-caution box-goldbox">
+<div class="callout-title">
+Bubble or Not?
+</div>
+<div class="callout-body">
+<p>High valuations alone are not evidence of inefficiency: AI may genuinely raise future profits. A bubble can only be identified with certainty <em>after</em> it bursts, which is precisely why it is so hard to arbitrage. Shorting an overvalued market early can be ruinous, as many short sellers learned during the dot-com bubble.</p>
+</div>
+</div>
+</section>
+<section id="l4-bitcoin-one-asset-two-prices" class="level3 unnumbered">
+<h3 class="unnumbered">Bitcoin: one asset, two prices</h3>
+<p>The <strong>law of one price</strong> says that two claims on the same asset should trade at the same price; otherwise, an arbitrageur buys the cheap one and sells the expensive one. Investment vehicles that hold bitcoin have broken this rule for years.</p>
+<div class="center">
+<table>
+<colgroup>
+<col style="width: 22%">
+<col style="width: 40%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Vehicle</strong></th>
+<th style="text-align: left;"><strong>Price compared with the bitcoin it holds</strong></th>
+<th style="text-align: left;"><strong>Why arbitrage failed</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd"><td style="text-align: left;"><strong>Grayscale Bitcoin Trust (GBTC)</strong></td><td style="text-align: left;">Traded at a premium until early 2021, then at a discount that reached <strong>47%</strong> in December 2022: $1 of bitcoin for about $0.53</td><td style="text-align: left;">Shares could not be redeemed for bitcoin. The gap closed when GBTC was converted into a spot bitcoin ETF in January 2024.</td></tr>
+<tr class="even"><td style="text-align: left;"><strong>Strategy (formerly MicroStrategy)</strong></td><td style="text-align: left;">Market value about <strong>3.4 times</strong> its bitcoin holdings after the November 2024 US election, about 1.6 times in August 2025 and about <strong>1.0 times</strong> in January 2026</td><td style="text-align: left;">Shareholders cannot exchange their shares for the company’s bitcoin, and shorting a volatile, popular stock is expensive and risky.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The lesson is that prices stay close to value where a <strong>conversion mechanism</strong> exists. Exchange-traded funds let large investors create new shares by delivering the underlying assets, or redeem shares for them. Whenever an ETF’s price drifts away from its net asset value (NAV), this creation and redemption trade pulls it back. GBTC’s discount disappeared once it became an ETF, which is strong evidence that the missing conversion mechanism, not investor ignorance, kept the gap open.</p>
+<div class="callout-tip box-successbox">
+<div class="callout-title">
+What the Modern Anomalies Have in Common
+</div>
+<div class="callout-body">
+<p>In each case, the mispricing was <strong>visible</strong> to everyone, so these are not failures of information. They are failures of <strong>arbitrage</strong>: shorting was dangerous (GameStop, Volkswagen), the timing of a correction was unknowable (AI), or there was no trade that could force two prices together (Bitcoin vehicles).</p>
+</div>
+</div>
+</section>
 <section id="l4-key-terms-section-3" class="level3 unnumbered">
 <h3 class="unnumbered">Key Terms: Section 3</h3>
 <div class="center">
@@ -6759,6 +7020,22 @@ The Leverage Constraint Argument
 <td style="text-align: left;">IPO underpricing</td>
 <td style="text-align: left;">First-day gains on newly issued shares; followed by long-run underperformance (new-issue puzzle)</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">Limits to arbitrage</td>
+<td style="text-align: left;">Costs, risks and constraints (shorting costs, noise-trader risk, limited capital) that prevent arbitrageurs from eliminating mispricing</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Meme stock</td>
+<td style="text-align: left;">A stock whose price is driven by coordinated retail buying and social-media attention rather than fundamentals (e.g. GameStop, AMC)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Short squeeze</td>
+<td style="text-align: left;">A rising price forces short sellers to buy back shares, and their buying pushes the price up further</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Law of one price</td>
+<td style="text-align: left;">Two claims on the same asset should trade at the same price; violated by bitcoin vehicles without a conversion mechanism</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -6773,6 +7050,8 @@ Questions
 <li><p>An investor reads that the January Effect exists and decides to buy small-cap stocks every December 31 and sell on January 31. Is this strategy likely to be profitable going forward? Why or why not?</p></li>
 <li><p>Momentum strategies tend to crash in markets that fall sharply and then reverse. Why? Describe the mechanics.</p></li>
 <li><p>Is the dot-com bubble evidence against the EMH? What would a defender of the EMH say?</p></li>
+<li><p>In January 2021, many professional investors believed GameStop was overpriced. Why did their short selling not bring the price back down? Use the idea of limits to arbitrage.</p></li>
+<li><p>In December 2022, GBTC traded at a 47% discount to the bitcoin it held. Describe the arbitrage trade you would like to make. Why could investors not make it, and why did the discount disappear in January 2024?</p></li>
 </ol>
 </div>
 </div>
@@ -6978,6 +7257,7 @@ Questions
 <li><a href="#l4-the-small-cap-effect-size-premium"><span class="toc-section-number">3.5</span> The Small-Cap Effect (Size Premium)</a></li>
 <li><a href="#l4-momentum"><span class="toc-section-number">3.6</span> Momentum</a></li>
 <li><a href="#l4-speculative-bubbles-and-market-crashes"><span class="toc-section-number">3.7</span> Speculative Bubbles and Market Crashes</a></li>
+<li><a href="#l4-modern-anomalies"><span class="toc-section-number">3.8</span> Modern Anomalies: Meme Stocks, Short Squeezes, AI and Bitcoin</a></li>
 </ul></li>
 <li><a href="#l4-master-glossary">Master Glossary</a></li>
 <li><a href="#l4-references">References</a></li>
