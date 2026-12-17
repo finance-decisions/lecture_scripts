@@ -10535,7 +10535,7 @@ svg text{font-family:Arial,Helvetica,sans-serif !important}
 &lt;main class=&quot;wrap&quot;&gt;
   &lt;nav class=&quot;tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Practice mode&quot;&gt;
     &lt;button role=&quot;tab&quot; id=&quot;tab-sc&quot; aria-selected=&quot;true&quot; aria-controls=&quot;view-sc&quot;&gt;&lt;b&gt;Single choice&lt;/b&gt;&lt;span&gt;30 questions · score in %&lt;/span&gt;&lt;/button&gt;
-    &lt;button role=&quot;tab&quot; id=&quot;tab-mc&quot; aria-selected=&quot;false&quot; aria-controls=&quot;view-mc&quot;&gt;&lt;b&gt;Multiple choice&lt;/b&gt;&lt;span&gt;44 questions · solutions &amp;amp; explanations&lt;/span&gt;&lt;/button&gt;
+    &lt;button role=&quot;tab&quot; id=&quot;tab-mc&quot; aria-selected=&quot;false&quot; aria-controls=&quot;view-mc&quot;&gt;&lt;b&gt;Multiple choice&lt;/b&gt;&lt;span&gt;50 questions · solutions &amp;amp; explanations&lt;/span&gt;&lt;/button&gt;
     &lt;button role=&quot;tab&quot; id=&quot;tab-ex&quot; aria-selected=&quot;false&quot; aria-controls=&quot;view-ex&quot;&gt;&lt;b&gt;Exam simulation&lt;/b&gt;&lt;span&gt;6 questions · 30 points · timer&lt;/span&gt;&lt;/button&gt;
   &lt;/nav&gt;
 
@@ -10576,7 +10576,7 @@ svg text{font-family:Arial,Helvetica,sans-serif !important}
     &lt;div id=&quot;ex-start&quot; class=&quot;panel&quot;&gt;
       &lt;h3&gt;Simulate the finance part of the exam&lt;/h3&gt;
       &lt;ul&gt;
-        &lt;li&gt;&lt;b&gt;6 multiple-choice questions&lt;/b&gt;, one from each unit, drawn at random from the 44 practice questions. Every new exam gives a new mix.&lt;/li&gt;
+        &lt;li&gt;&lt;b&gt;6 multiple-choice questions&lt;/b&gt;, one from each unit, drawn at random from the 50 practice questions. Every new exam gives a new mix.&lt;/li&gt;
         &lt;li&gt;Each question has five statements (A–E). &lt;b&gt;One or more&lt;/b&gt; can be correct.&lt;/li&gt;
         &lt;li&gt;Each question is worth &lt;b&gt;5 points&lt;/b&gt;, so the maximum is &lt;b&gt;30 points&lt;/b&gt;.&lt;/li&gt;
       &lt;/ul&gt;
@@ -10997,7 +10997,21 @@ const MC = [
     &#x27;A limit order &lt;b&gt;reduces&lt;/b&gt; price uncertainty (the price is at least €102) but increases execution uncertainty.&#x27;,
     &#x27;A market order executes immediately against the best available quotes, so there is little uncertainty about &lt;b&gt;when&lt;/b&gt; it executes.&#x27;] },
 
-{ id:10, unit:2, title:&#x27;Margin investing&#x27;,
+{ id:10, unit:1, title:&#x27;Exam-style: which broker is cheaper?&#x27;, calc:true,
+  stem:`You want to buy 20 shares of an ETF. &lt;b&gt;Broker A&lt;/b&gt; charges a flat fee of €1 and executes your order with a market maker who quotes bid €99.90 and ask €100.10. &lt;b&gt;Broker B&lt;/b&gt; sends your order to Xetra, where the best bid is €99.95 and the best ask €100.05, and charges 0.25% of the order value (at least €5). Assume both quotes are valid for any order size. Which statements are correct?`,
+  options:[&#x27;Measured against the midpoint of €100, buying through broker A costs about €3 in total and buying through broker B about €6.&#x27;,
+    &#x27;Because broker B charges a percentage fee, it becomes the cheaper broker for a much larger order, such as 2,000 shares.&#x27;,
+    &#x27;The half quoted spread is 10 bps at the market maker and 5 bps on Xetra.&#x27;,
+    &#x27;The market maker is a dealer: it sells from its own inventory and earns the spread as compensation for providing liquidity.&#x27;,
+    &#x27;If you sell the shares again later at unchanged quotes, the round trip through broker A costs the full quoted spread of €0.20 per share, plus two fees.&#x27;],
+  answers:[0,2,3,4],
+  why:[&#x27;Broker A: half spread 20 × €0.10 = €2, plus the €1 fee = &lt;b&gt;€3&lt;/b&gt;. Broker B: half spread 20 × €0.05 = €1, plus the fee 0.25% × €2,001 ≈ €5.00 = &lt;b&gt;€6&lt;/b&gt;. The low fee beats the narrower spread.&#x27;,
+    &#x27;For 2,000 shares: A costs 2,000 × €0.10 + €1 = &lt;b&gt;€201&lt;/b&gt;; B costs 2,000 × €0.05 + 0.25% × €200,100 ≈ €100 + €500 = &lt;b&gt;€600&lt;/b&gt;. A 0.25% fee is larger than the 0.05% spread advantage at every order size, so B never becomes cheaper.&#x27;,
+    &#x27;Midpoint = €100 in both venues. Market maker: (100.10 − 99.90) / 2 = €0.10 = 0.10% = &lt;b&gt;10 bps&lt;/b&gt;. Xetra: (100.05 − 99.95) / 2 = €0.05 = &lt;b&gt;5 bps&lt;/b&gt;.&#x27;,
+    &#x27;A dealer trades on its own account: it buys at its bid, sells at its ask, and takes inventory risk in between. A broker only passes orders on.&#x27;,
+    &#x27;Buy at €100.10, sell at €99.90: you lose the &lt;b&gt;full&lt;/b&gt; spread of €0.20 per share (half on each leg), plus €1 per trade.&#x27;] },
+
+{ id:11, unit:2, title:&#x27;Margin investing&#x27;,
   stem:&#x27;An investor &lt;b&gt;buys stock on margin&lt;/b&gt;. Which statements are correct?&#x27;,
   options:[&#x27;Leverage amplifies gains and losses (in percentage terms on equity).&#x27;,
     &#x27;If the stock price is unchanged, a margin investor can still lose money due to interest costs.&#x27;,
@@ -11011,7 +11025,7 @@ const MC = [
     &#x27;A higher rate means more must be repaid on the loan, which leaves less ending equity. E.g. a €5,000 loan at 9% requires €5,450; at 12% it requires €5,600. With an unchanged price (150 shares at €100), ending equity falls from €9,550 to €9,400 and the levered return from −4.5% to −6.0%.&#x27;,
     &#x27;Levered return = [r · (E + B) − i · B] / E, not simply r − i. E.g. 30% unlevered becomes 40.5% levered in SC Q7.&#x27;] },
 
-{ id:11, unit:2, title:&#x27;Maintenance margin&#x27;,
+{ id:12, unit:2, title:&#x27;Maintenance margin&#x27;,
   stem:&#x27;An investor &lt;b&gt;buys stock on margin&lt;/b&gt;. Which statements are correct?&#x27;,
   options:[&#x27;Equity in a margin account equals market value minus loan balance (including accrued interest).&#x27;,
     &#x27;A margin call occurs when equity/market value falls below the maintenance margin.&#x27;,
@@ -11025,7 +11039,7 @@ const MC = [
     &#x27;The loan stays fixed, so equity falls faster than market value and the ratio falls.&#x27;,
     &#x27;Equity grows faster than market value, so the ratio rises.&#x27;] },
 
-{ id:12, unit:2, title:&#x27;Short selling&#x27;,
+{ id:13, unit:2, title:&#x27;Short selling&#x27;,
   stem:&#x27;Which statements are correct?&#x27;,
   options:[&#x27;Short sellers borrow shares and sell them, hoping to repurchase later at a lower price.&#x27;,
     &#x27;Short sellers must pay dividends to the share lender while the position is open.&#x27;,
@@ -11038,7 +11052,7 @@ const MC = [
     &#x27;Short sales require margin: the proceeds plus initial margin serve as collateral.&#x27;,
     &#x27;A price increase raises the buy-back cost, which is a loss for the short seller.&#x27;] },
 
-{ id:13, unit:2, title:&#x27;Short account equity&#x27;,
+{ id:14, unit:2, title:&#x27;Short account equity&#x27;,
   stem:&#x27;In a short sale, remaining equity is typically computed as: total account (short proceeds + initial margin) minus buyback cost and dividends. Which are correct?&#x27;,
   options:[&#x27;If price rises, remaining equity falls.&#x27;,&#x27;If price falls, remaining equity rises.&#x27;,
     &#x27;Dividends reduce remaining equity for the short seller.&#x27;,
@@ -11050,7 +11064,7 @@ const MC = [
     &#x27;The comparison uses the current value of the shorted shares, not the original proceeds.&#x27;,
     &#x27;Equity / current market value of the short position is compared with the maintenance margin.&#x27;] },
 
-{ id:14, unit:2, title:&#x27;Margin purchase: margin call and return&#x27;, calc:true,
+{ id:15, unit:2, title:&#x27;Margin purchase: margin call and return&#x27;, calc:true,
   stem:`You buy 400 shares of XYZ at $50 per share. You pay $12,000 with your own money and borrow the rest from your broker at 6% per year. The maintenance margin is 30%. XYZ pays no dividends. Which statements are correct?`,
   options:[&#x27;The initial margin is 60%.&#x27;,
     &#x27;Ignoring interest, you receive a margin call once the price falls below $20.00.&#x27;,
@@ -11064,7 +11078,7 @@ const MC = [
     &#x27;−12% is the stock’s own return. Value = 400 × 44 = $17,600, minus 8,480 gives equity of $9,120. Return = (9,120 − 12,000) / 12,000 = &lt;b&gt;−24%&lt;/b&gt;. Leverage doubles the loss.&#x27;,
     &#x27;Equity is back at $12,000 when 400P − 8,480 = 12,000 ⇒ P = 20,480 / 400 = &lt;b&gt;$51.20&lt;/b&gt;. The stock must rise 2.4% just to cover the interest.&#x27;] },
 
-{ id:15, unit:2, title:&#x27;Short sale: margin call and return&#x27;, calc:true,
+{ id:16, unit:2, title:&#x27;Short sale: margin call and return&#x27;, calc:true,
   stem:`You short 500 shares of ABC at $80 per share. The initial margin is 50% and the maintenance margin is 30%. The short proceeds and the initial margin stay in the account and earn no interest. ABC pays a dividend of $2 per share during the year. Which statements are correct?`,
   options:[&#x27;At initiation, the margin account holds $60,000 in total.&#x27;,
     &#x27;Ignoring the dividend, a margin call occurs once the price rises above about $92.31.&#x27;,
@@ -11078,7 +11092,21 @@ const MC = [
     &#x27;Equity = 60,000 − 500 × 90 − 1,000 = $14,000. Equity ratio = 14,000 / (500 × 90) = &lt;b&gt;31.1%&lt;/b&gt;, still above 30%, so no margin call yet (with the dividend the call price is 59,000 / 650 ≈ $90.77).&#x27;,
     &#x27;Equity = $14,000 (see D). Loss = 14,000 − 20,000 = −$6,000. Return = −6,000 / 20,000 = &lt;b&gt;−30%&lt;/b&gt;.&#x27;] },
 
-{ id:16, unit:3, title:&#x27;MVP vs. tangency portfolio&#x27;,
+{ id:17, unit:2, title:&#x27;Exam-style: short sale with a dividend&#x27;, calc:true,
+  stem:`An investor short sells 200 shares at €80 and deposits €8,000 as initial margin. The maintenance margin is 30%. During the year the company pays a dividend of €2 per share, which is paid out of the margin account. Ignore interest. Which statements are correct?`,
+  options:[&#x27;If the price rises to €95, the margin ratio is about 26.3%.&#x27;,
+    &#x27;The short seller has to pay the dividend to the lender of the shares.&#x27;,
+    &#x27;The investor can lose at most the €8,000 she deposited.&#x27;,
+    &#x27;Because of the dividend, the margin call comes at a lower price: about €90.77 instead of about €92.31.&#x27;,
+    &#x27;If the price falls to €70, the return on her €8,000 is +25%.&#x27;],
+  answers:[1,3],
+  why:[&#x27;Account = 200 × 80 + 8,000 = €24,000, minus the €400 dividend = €23,600. At €95 the buy-back cost is €19,000, so equity = €4,600 and the margin ratio = 4,600 / 19,000 ≈ &lt;b&gt;24.2%&lt;/b&gt; (a margin call). 26.3% ignores the dividend.&#x27;,
+    &#x27;The lender of the shares would have received the dividend, so the short seller must pay it: 200 × €2 = &lt;b&gt;€400&lt;/b&gt;.&#x27;,
+    &#x27;Wrong: the price can rise without limit, so losses on a short position are theoretically unlimited.&#x27;,
+    &#x27;Margin call when (23,600 − 200P) / (200P) = 0.30 ⇒ P = 23,600 / 260 ≈ &lt;b&gt;€90.77&lt;/b&gt;. Without the dividend: 24,000 / 260 ≈ €92.31. Less money in the account means the call comes earlier.&#x27;,
+    &#x27;Equity = 23,600 − 200 × 70 = €9,600, so the return = (9,600 − 8,000) / 8,000 = &lt;b&gt;+20%&lt;/b&gt;. +25% forgets the dividend.&#x27;] },
+
+{ id:18, unit:3, title:&#x27;MVP vs. tangency portfolio&#x27;,
   stem:&#x27;Which statements are correct?&#x27;,
   options:[&#x27;The MVP minimizes variance among risky portfolios.&#x27;,&#x27;The MVP depends on r&lt;sub&gt;f&lt;/sub&gt;.&#x27;,
     &#x27;The tangency portfolio maximizes the Sharpe ratio relative to r&lt;sub&gt;f&lt;/sub&gt;.&#x27;,&#x27;The tangency portfolio depends on r&lt;sub&gt;f&lt;/sub&gt;.&#x27;,
@@ -11088,7 +11116,7 @@ const MC = [
     &#x27;Tangency = the risky portfolio with the highest (E[r] − r&lt;sub&gt;f&lt;/sub&gt;) / σ.&#x27;,&#x27;r&lt;sub&gt;f&lt;/sub&gt; enters the Sharpe ratio, so a change in r&lt;sub&gt;f&lt;/sub&gt; moves the tangency point.&#x27;,
     &#x27;In general they differ. The tangency portfolio lies above the MVP on the efficient frontier.&#x27;] },
 
-{ id:17, unit:3, title:&#x27;Diversification and correlation&#x27;,
+{ id:19, unit:3, title:&#x27;Diversification and correlation&#x27;,
   stem:&#x27;For two risky assets: which statements are correct?&#x27;,
   options:[&#x27;Lower correlation can reduce portfolio volatility for some weights.&#x27;,&#x27;If ρ = +1, there is no diversification benefit.&#x27;,
     &#x27;If ρ &amp;lt; 0, the minimum achievable volatility can be lower than both individual volatilities.&#x27;,
@@ -11101,19 +11129,20 @@ const MC = [
     &#x27;With ρ = 0, the minimum is σ&lt;sub&gt;1&lt;/sub&gt;σ&lt;sub&gt;2&lt;/sub&gt; / √(σ&lt;sub&gt;1&lt;/sub&gt;² + σ&lt;sub&gt;2&lt;/sub&gt;²), which is below the smaller σ. E.g. 20% and 30% give 16.6%.&#x27;,
     &#x27;With ρ = −1, the weights w&lt;sub&gt;1&lt;/sub&gt; = σ&lt;sub&gt;2&lt;/sub&gt;/(σ&lt;sub&gt;1&lt;/sub&gt;+σ&lt;sub&gt;2&lt;/sub&gt;) give zero volatility. For equal σ’s that is 50/50.&#x27;] },
 
-{ id:18, unit:3, title:&#x27;Tangency portfolio weights&#x27;,
+{ id:20, unit:3, title:&#x27;The tangency portfolio&#x27;,
   stem:&#x27;Which statements are correct?&#x27;,
-  options:[&#x27;Tangency weights are proportional to Σ&lt;sup&gt;−1&lt;/sup&gt;(μ − r&lt;sub&gt;f&lt;/sub&gt;&lt;b&gt;1&lt;/b&gt;).&#x27;,&#x27;Normalizing ensures weights sum to 1.&#x27;,
+  options:[&#x27;The tangency portfolio is the risky portfolio with the highest Sharpe ratio, so the CAL through it is the steepest possible CAL.&#x27;,
+    &#x27;If the tangency portfolio has E[r&lt;sub&gt;P&lt;/sub&gt;] = 10% and σ&lt;sub&gt;P&lt;/sub&gt; = 20%, and r&lt;sub&gt;f&lt;/sub&gt; = 2%, the slope of its CAL is 0.4.&#x27;,
     &#x27;The tangency portfolio can change if r&lt;sub&gt;f&lt;/sub&gt; changes.&#x27;,&#x27;The tangency portfolio is defined even without a risk-free asset.&#x27;,
     &#x27;In mean–variance theory with a risk-free asset, all investors hold the same tangency portfolio and differ only in scaling.&#x27;],
   answers:[0,1,2,4],
-  why:[&#x27;That is the closed-form solution for the maximum-Sharpe portfolio.&#x27;,
-    &#x27;Divide by the sum of the unnormalised weights, &lt;b&gt;1&lt;/b&gt;′Σ&lt;sup&gt;−1&lt;/sup&gt;(μ − r&lt;sub&gt;f&lt;/sub&gt;&lt;b&gt;1&lt;/b&gt;).&#x27;,
+  why:[&#x27;The slope of a CAL is the Sharpe ratio of the risky portfolio it runs through. The tangency portfolio is where the CAL just touches the efficient frontier, so no risky portfolio gives a steeper CAL.&#x27;,
+    &#x27;Slope = (E[r&lt;sub&gt;P&lt;/sub&gt;] − r&lt;sub&gt;f&lt;/sub&gt;) / σ&lt;sub&gt;P&lt;/sub&gt; = (10% − 2%) / 20% = &lt;b&gt;0.4&lt;/b&gt;.&#x27;,
     &#x27;r&lt;sub&gt;f&lt;/sub&gt; appears in the excess returns μ − r&lt;sub&gt;f&lt;/sub&gt;&lt;b&gt;1&lt;/b&gt;.&#x27;,
     &#x27;Without a risk-free rate there is no CAL to be tangent, so the tangency portfolio is not defined.&#x27;,
     &#x27;Two-fund separation: everyone holds the same risky portfolio and only chooses the fraction y invested in it.&#x27;] },
 
-{ id:19, unit:3, title:&#x27;CAL properties&#x27;,
+{ id:21, unit:3, title:&#x27;CAL properties&#x27;,
   stem:&#x27;Which statements are correct?&#x27;,
   options:[&#x27;The CAL through a risky portfolio has slope equal to its Sharpe ratio.&#x27;,
     &#x27;Moving along the CAL changes both expected return and risk linearly in y.&#x27;,
@@ -11127,7 +11156,7 @@ const MC = [
     &#x27;The best CAL is tangent at the tangency portfolio, not at the MVP.&#x27;,
     &#x27;That tangent line is the optimal CAL.&#x27;] },
 
-{ id:20, unit:3, title:&#x27;Optimal risky portfolio and the CAL&#x27;, calc:true,
+{ id:22, unit:3, title:&#x27;Optimal risky portfolio and the CAL&#x27;, calc:true,
   stem:`Fund A has an expected return of 10% and a standard deviation of 20%. Fund B has an expected return of 30% and a standard deviation of 60%. T-bills yield 5%. The correlation is ρ&lt;sub&gt;AB&lt;/sub&gt; = −0.2. The optimal risky portfolio P has weights w&lt;sub&gt;A&lt;/sub&gt; = 0.68 and w&lt;sub&gt;B&lt;/sub&gt; = 0.32. Which statements are correct?`,
   options:[&#x27;The expected return of portfolio P is 16.4%.&#x27;,
     &#x27;The variance of portfolio P is lower than the weighted sum of the individual variances of A and B.&#x27;,
@@ -11141,7 +11170,7 @@ const MC = [
     &#x27;σ&lt;sub&gt;P&lt;/sub&gt; = √0.0449 = 21.19%. Slope = (16.4% − 5%) / 21.19% ≈ &lt;b&gt;0.54&lt;/b&gt;, not 0.73.&#x27;,
     &#x27;P has a higher return than A but also higher risk (21.19% vs. 20%), and lower risk than B but also a lower return. So P dominates neither.&#x27;] },
 
-{ id:21, unit:3, title:&#x27;Diversifying your first savings&#x27;,
+{ id:23, unit:3, title:&#x27;Diversifying your first savings&#x27;,
   stem:`You have saved €10,000 from your first salary. A friend has put all her savings into 20 stocks of car manufacturers and suppliers, and you consider buying shares of the company you work for. Which statements are correct?`,
   options:[`Holding 20 stocks from the same industry removes most industry-specific risk.`,
     `A broad, global index ETF diversifies away much more firm- and industry-specific risk than 20 car stocks.`,
@@ -11155,7 +11184,7 @@ const MC = [
     `Market risk is common to all stocks and stays in every portfolio. Only firm-specific risk can be diversified away.`,
     `Firm-specific risk is not rewarded with extra expected return (CAPM), so removing it lowers risk at little or no cost.`] },
 
-{ id:22, unit:3, title:&#x27;Savings account, ETF and leverage&#x27;, calc:true,
+{ id:24, unit:3, title:&#x27;Savings account, ETF and leverage&#x27;, calc:true,
   stem:`Your savings account pays r&lt;sub&gt;f&lt;/sub&gt; = 2%, and you can also borrow at 2%. The optimal risky portfolio P (a global ETF mix) has E[r&lt;sub&gt;P&lt;/sub&gt;] = 12% and σ&lt;sub&gt;P&lt;/sub&gt; = 20%. Lena invests y = 0.8 in P and keeps the rest in the savings account. Max borrows to invest y = 1.5 in P. Which statements are correct?`,
   options:[`The Sharpe ratio of P is 0.5.`,
     `Lena’s portfolio has E[r&lt;sub&gt;C&lt;/sub&gt;] = 10% and σ&lt;sub&gt;C&lt;/sub&gt; = 16%.`,
@@ -11169,7 +11198,21 @@ const MC = [
     `Both are on the same CAL, so both have a Sharpe ratio of 0.5. They only differ in how much risk they take (Lena σ = 16%, Max σ = 30%).`,
     `Max also pays interest on the loan: 1.5 × (−30%) − 0.5 × 2% = &lt;b&gt;−46%&lt;/b&gt;. For comparison, Lena: 0.8 × (−30%) + 0.2 × 2% = −23.6%.`] },
 
-{ id:23, unit:4, title:&#x27;CAPM&#x27;,
+{ id:25, unit:3, title:&#x27;Exam-style: a 60/40 stock–bond portfolio&#x27;, calc:true,
+  stem:`A stock fund has E[r] = 11% and σ = 25%. A bond fund has E[r] = 4% and σ = 8%. Their correlation is ρ = 0.1, and r&lt;sub&gt;f&lt;/sub&gt; = 2%. You invest 60% in the stock fund and 40% in the bond fund. Which statements are correct?`,
+  options:[&#x27;The expected return of the portfolio is 8.2%.&#x27;,
+    &#x27;If the correlation rose to 1, the portfolio’s standard deviation would still be below 18.2%.&#x27;,
+    &#x27;A more risk-averse investor should put more weight on the bond fund within the risky portfolio, so that she stays on the steepest CAL.&#x27;,
+    &#x27;The portfolio’s standard deviation (about 15.6%) is below the weighted average of the two standard deviations (18.2%).&#x27;,
+    &#x27;The portfolio’s Sharpe ratio (about 0.40) is higher than the Sharpe ratio of the stock fund alone (0.36).&#x27;],
+  answers:[0,3,4],
+  why:[&#x27;E[r&lt;sub&gt;P&lt;/sub&gt;] = 0.6 × 11% + 0.4 × 4% = 6.6% + 1.6% = &lt;b&gt;8.2%&lt;/b&gt;.&#x27;,
+    &#x27;With ρ = 1, σ&lt;sub&gt;P&lt;/sub&gt; = 0.6 × 25% + 0.4 × 8% = &lt;b&gt;18.2%&lt;/b&gt; exactly: perfectly correlated assets give no diversification benefit.&#x27;,
+    &#x27;The steepest CAL runs through the tangency portfolio, which is the same for every investor. Risk aversion only decides how much to put into the risky portfolio versus the risk-free asset (y).&#x27;,
+    &#x27;σ&lt;sub&gt;P&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt; = 0.6&lt;sup&gt;2&lt;/sup&gt;(0.25)&lt;sup&gt;2&lt;/sup&gt; + 0.4&lt;sup&gt;2&lt;/sup&gt;(0.08)&lt;sup&gt;2&lt;/sup&gt; + 2(0.6)(0.4)(0.1)(0.25)(0.08) = 0.0225 + 0.0010 + 0.0010 ≈ 0.0245, so σ&lt;sub&gt;P&lt;/sub&gt; ≈ &lt;b&gt;15.6%&lt;/b&gt;. Because ρ &amp;lt; 1, it is below 18.2%.&#x27;,
+    &#x27;Portfolio: (8.2% − 2%) / 15.6% ≈ &lt;b&gt;0.40&lt;/b&gt;. Stock fund: (11% − 2%) / 25% = &lt;b&gt;0.36&lt;/b&gt;. Diversification raises the reward per unit of risk.&#x27;] },
+
+{ id:26, unit:4, title:&#x27;CAPM&#x27;,
   stem:&#x27;Which statements are correct under CAPM assumptions?&#x27;,
   options:[&#x27;Expected returns depend on beta, not total volatility.&#x27;,&#x27;Idiosyncratic risk is priced in equilibrium.&#x27;,
     &#x27;The Security Market Line (SML) relates expected return to beta.&#x27;,
@@ -11181,7 +11224,7 @@ const MC = [
     &#x27;CML: E[r] = r&lt;sub&gt;f&lt;/sub&gt; + σ · (E[r&lt;sub&gt;M&lt;/sub&gt;] − r&lt;sub&gt;f&lt;/sub&gt;) / σ&lt;sub&gt;M&lt;/sub&gt;, and it applies only to efficient portfolios.&#x27;,
     &#x27;With β = 0, CAPM gives E[r] = r&lt;sub&gt;f&lt;/sub&gt;, not the market return.&#x27;] },
 
-{ id:24, unit:4, title:&#x27;Jensen alpha&#x27;,
+{ id:27, unit:4, title:&#x27;Jensen alpha&#x27;,
   stem:&#x27;Which statements are correct?&#x27;,
   options:[&#x27;α&lt;sub&gt;i&lt;/sub&gt; = r&lt;sub&gt;i&lt;/sub&gt; − [r&lt;sub&gt;f&lt;/sub&gt; + β&lt;sub&gt;i&lt;/sub&gt;(r&lt;sub&gt;M&lt;/sub&gt; − r&lt;sub&gt;f&lt;/sub&gt;)].&#x27;,
     &#x27;Positive alpha means outperformance relative to CAPM given beta.&#x27;,
@@ -11193,7 +11236,7 @@ const MC = [
     &#x27;Alpha is the &lt;b&gt;intercept&lt;/b&gt;. The slope is beta.&#x27;,&#x27;No security systematically beats its CAPM-required return.&#x27;,
     &#x27;Its return lies above the SML value at the same beta.&#x27;] },
 
-{ id:25, unit:4, title:&#x27;EMH forms&#x27;,
+{ id:28, unit:4, title:&#x27;EMH forms&#x27;,
   stem:&#x27;Which statements are correct?&#x27;,
   options:[&#x27;Weak-form efficiency implies past prices cannot be used to earn consistent abnormal returns.&#x27;,
     &#x27;Semi-strong efficiency implies all public information is incorporated into prices quickly.&#x27;,
@@ -11206,7 +11249,7 @@ const MC = [
     &#x27;Semi-strong includes the weak form, so trading on past prices (technical analysis) cannot be profitable.&#x27;,
     &#x27;Searching for mispriced stocks does not pay on average, so passive investing is the sensible default. You still choose how much risk to take and you still diversify.&#x27;] },
 
-{ id:26, unit:4, title:&#x27;Anomalies&#x27;,
+{ id:29, unit:4, title:&#x27;Anomalies&#x27;,
   stem:&#x27;Which statements are correct?&#x27;,
   options:[&#x27;PEAD is evidence of delayed price response to earnings surprises.&#x27;,
     &#x27;Momentum strategies buy recent winners and sell recent losers.&#x27;,
@@ -11219,21 +11262,21 @@ const MC = [
     &#x27;Once an anomaly is published and traded on, it often shrinks or disappears.&#x27;,
     &#x27;Costs and risks make arbitrage expensive, so some mispricing can survive.&#x27;] },
 
-{ id:27, unit:4, title:&#x27;What the EMH means for your savings&#x27;,
+{ id:30, unit:4, title:&#x27;What the EMH means for your savings&#x27;,
   stem:`Which statements are correct?`,
   options:[`If markets are efficient, it does not matter which stocks I buy.`,
     `News that everyone can read is usually already reflected in the price.`,
-    `A finfluencer’s tip about a popular stock is unlikely to be a reliable source of alpha.`,
+    `If markets are weak-form efficient, buying a stock because its price rose three days in a row does not earn abnormal returns on average.`,
     `If markets are efficient, a cheap, diversified index fund is a sensible default.`,
     `If markets are efficient, nobody needs to analyse stocks.`],
   answers:[1,2,3],
   why:[`You still choose how much risk to take and you still need to diversify. A single random stock carries firm-specific risk that is not rewarded.`,
     `That is semi-strong efficiency: public information is quickly reflected in prices.`,
-    `If the information is public and popular, it is most likely already in the price. Also ask about the risk and the fees.`,
+    `Weak-form efficiency: past prices are already reflected in today’s price, so trading rules based on past price patterns do not beat a risk-adjusted benchmark on average.`,
     `Searching for mispriced stocks does not pay on average, so passive investing is the sensible default.`,
     `If nobody analysed stocks, prices could not be efficient. Analysts are paid for keeping markets efficient (Grossman &amp;amp; Stiglitz 1980).`] },
 
-{ id:28, unit:4, title:&#x27;Contemporary anomalies and limits to arbitrage&#x27;,
+{ id:31, unit:4, title:&#x27;Contemporary anomalies and limits to arbitrage&#x27;,
   stem:`Which statements are correct?`,
   options:[`In the GameStop episode (January 2021), short sellers who had to buy back shares pushed the price up further.`,
     `In the Volkswagen squeeze (October 2008), very few shares were left to trade because Porsche and the state of Lower Saxony together held most ordinary shares.`,
@@ -11247,7 +11290,7 @@ const MC = [
     `A bubble can only be identified ex post. Noise-trader risk means a mispricing can get worse before it corrects.`,
     `Short losses are theoretically unlimited, and margin calls can force short sellers out before prices correct (limited capital).`] },
 
-{ id:29, unit:4, title:&#x27;Active fund vs. index ETF&#x27;, calc:true,
+{ id:32, unit:4, title:&#x27;Active fund vs. index ETF&#x27;, calc:true,
   stem:`A bank advisor recommends an active fund. Last year it earned 13% before fees with a beta of 0.9, and it charges a fee of 1.8% per year. An index ETF earned the market return of 12% and charges 0.2%. The risk-free rate is 2%. Which statements are correct?`,
   options:[`The fund’s CAPM required return is 11%.`,
     `The fund’s alpha before fees is +2%.`,
@@ -11261,7 +11304,21 @@ const MC = [
     `Fund after fees: 11.2%. Index ETF after fees: 12% − 0.2% = 11.8%. The fund’s small positive alpha comes with less market risk (β = 0.9), but the investor still ended up with less.`,
     `Alpha is the return &lt;i&gt;beyond&lt;/i&gt; what the beta requires. Here β = 0.9 &amp;lt; 1, so the fund took &lt;i&gt;less&lt;/i&gt; market risk.`] },
 
-{ id:30, unit:5, title:&#x27;Pricing a coupon bond (semi-annual)&#x27;,
+{ id:33, unit:4, title:&#x27;Exam-style: portfolio beta and the CAPM&#x27;, calc:true,
+  stem:`The risk-free rate is 3% and the market risk premium is 6%. You invest 50% in stock X (β = 0.8), 30% in stock Y (β = 1.5) and 20% in T-bills. Which statements are correct?`,
+  options:[&#x27;The beta of your portfolio is 0.85.&#x27;,
+    &#x27;Corporate insiders who earn abnormal returns by trading before their own firm’s announcements are evidence against the strong form of market efficiency.&#x27;,
+    &#x27;Moving the 20% from T-bills into stock X raises the portfolio’s beta but leaves its expected return unchanged.&#x27;,
+    &#x27;Under the CAPM, the expected return of your portfolio is 8.1%.&#x27;,
+    &#x27;If the market risk premium doubled to 12%, the expected return of your portfolio would double as well.&#x27;],
+  answers:[0,1,3],
+  why:[&#x27;A portfolio’s beta is the weighted average of the betas; T-bills have β = 0. β&lt;sub&gt;P&lt;/sub&gt; = 0.5 × 0.8 + 0.3 × 1.5 + 0.2 × 0 = 0.40 + 0.45 = &lt;b&gt;0.85&lt;/b&gt;.&#x27;,
+    &#x27;Strong-form efficiency says even private information is in the price. If insiders profit from what only they know, prices did not reflect that information.&#x27;,
+    &#x27;New β = 0.7 × 0.8 + 0.3 × 1.5 = 1.01. Under the CAPM a higher beta means a higher expected return: 3% + 1.01 × 6% ≈ 9.1%.&#x27;,
+    &#x27;E[r&lt;sub&gt;P&lt;/sub&gt;] = r&lt;sub&gt;f&lt;/sub&gt; + β&lt;sub&gt;P&lt;/sub&gt; × market risk premium = 3% + 0.85 × 6% = &lt;b&gt;8.1%&lt;/b&gt;.&#x27;,
+    &#x27;Only the risk premium part doubles: 3% + 0.85 × 12% = 13.2%, not 16.2%. The risk-free part stays the same.&#x27;] },
+
+{ id:34, unit:5, title:&#x27;Pricing a coupon bond (semi-annual)&#x27;,
   stem:&#x27;A bond has face value $1,000, annual coupon rate 8%, maturity 30 years, and pays coupons semi-annually. The annual yield (discount rate) is 10% with semi-annual compounding. Which statements are correct?&#x27;,
   options:[&#x27;The semi-annual coupon is $40.&#x27;,&#x27;The number of discounting periods is 30.&#x27;,&#x27;The per-period discount rate is 5%.&#x27;,
     &#x27;The bond price must be below $1,000.&#x27;,&#x27;The bond price equals the PV of an annuity plus the PV of face value.&#x27;],
@@ -11270,7 +11327,7 @@ const MC = [
     &#x27;The coupon rate (8%) is below the yield (10%), so the bond trades at a discount: P ≈ $810.71.&#x27;,
     &#x27;P = 40 × [1 − 1.05&lt;sup&gt;−60&lt;/sup&gt;] / 0.05 + 1,000 / 1.05&lt;sup&gt;60&lt;/sup&gt; ≈ 757.17 + 53.54 = $810.71.&#x27;] },
 
-{ id:31, unit:5, title:&#x27;Safe vs. stable: interest-rate risk&#x27;,
+{ id:35, unit:5, title:&#x27;Safe vs. stable: interest-rate risk&#x27;,
   stem:`Your parents say: “Government bonds are boring and safe.” Which statements are correct?`,
   options:[`When market yields rise, the prices of existing fixed-coupon bonds fall.`,
     `For the same rise in yields, a 30-year bond loses more than a 2-year bond from the same issuer.`,
@@ -11284,7 +11341,7 @@ const MC = [
     `A zero pays everything at maturity, so its duration equals its maturity. Coupons pull a coupon bond’s duration below its maturity.`,
     `Held to maturity, the nominal cash flows are fixed. Price changes matter if you sell early, and inflation can still reduce the real value.`] },
 
-{ id:32, unit:5, title:&#x27;Bond price basics&#x27;,
+{ id:36, unit:5, title:&#x27;Bond price basics&#x27;,
   stem:&#x27;Consider a coupon bond without embedded options and with a positive yield. Which statements are correct?&#x27;,
   options:[&#x27;A bond’s price moves inversely to its yield.&#x27;,
     &#x27;If the coupon rate exceeds the yield, the bond trades at a premium (price &amp;gt; face value).&#x27;,
@@ -11296,7 +11353,7 @@ const MC = [
     &#x27;The 30-year bond has a much higher duration, so its price reacts far more strongly.&#x27;,&#x27;Pull-to-par: at maturity the price equals the face value.&#x27;,
     &#x27;Different coupons mean different cash flows, so the prices differ. The higher-coupon bond is more expensive.&#x27;] },
 
-{ id:33, unit:5, title:&#x27;Duration basics&#x27;,
+{ id:37, unit:5, title:&#x27;Duration basics&#x27;,
   stem:&#x27;Which statements are correct?&#x27;,
   options:[&#x27;Macaulay duration is the PV-weighted average time of cash flows.&#x27;,&#x27;For a zero-coupon bond, Macaulay duration equals maturity.&#x27;,
     &#x27;For a coupon bond (positive coupon), Macaulay duration is strictly less than maturity.&#x27;,
@@ -11308,7 +11365,7 @@ const MC = [
     &#x27;D* = D / (1 + y), with y matching the compounding period.&#x27;,
     &#x27;Duration is the first-order (slope) sensitivity. Curvature is measured by &lt;b&gt;convexity&lt;/b&gt;.&#x27;] },
 
-{ id:34, unit:5, title:&#x27;Duration and price sensitivity&#x27;,
+{ id:38, unit:5, title:&#x27;Duration and price sensitivity&#x27;,
   stem:&#x27;A bond portfolio has modified duration D* = 9 and market value $10,000,000. Assume a parallel yield increase of 10 bps (0.10%). Which statements are correct?&#x27;,
   options:[&#x27;Approximate percentage price change is −0.90%.&#x27;,&#x27;Approximate dollar change is about −$90,000.&#x27;,
     &#x27;A 2-year bond with D* = 2 would lose only about 0.20% for the same 10 bps rise.&#x27;,
@@ -11320,7 +11377,7 @@ const MC = [
     &#x27;The linear approximation is symmetric. The actual gain is slightly larger because of convexity.&#x27;,
     &#x27;Duration is only a linear approximation. It ignores convexity, and the error grows with larger yield changes.&#x27;] },
 
-{ id:35, unit:5, title:&#x27;Two-year coupon bond: price and duration&#x27;, calc:true,
+{ id:39, unit:5, title:&#x27;Two-year coupon bond: price and duration&#x27;, calc:true,
   stem:`Muster Inc. invests $250 million in a 2-year corporate bond with 4% annual coupons and a face value equal to the investment amount. Coupons are paid once per year. The (annual) market yield is constant at 4%. Which statements are correct?`,
   options:[&#x27;The annual coupon payment of the bond is $10 million.&#x27;,
     &#x27;The bond’s price at issuance is $250 million.&#x27;,
@@ -11334,7 +11391,7 @@ const MC = [
     &#x27;D = (1 × 9.615 + 2 × 240.385) / 250 ≈ &lt;b&gt;1.96 years&lt;/b&gt;. A coupon bond pays something before maturity, so its duration is below its maturity.&#x27;,
     &#x27;A higher yield discounts the cash flows more heavily, so the price falls: 10 / 1.045 + 260 / 1.045&lt;sup&gt;2&lt;/sup&gt; ≈ &lt;b&gt;$247.66m&lt;/b&gt; &amp;lt; $250m.&#x27;] },
 
-{ id:36, unit:5, title:&#x27;Short vs. long bonds when yields rise&#x27;, calc:true,
+{ id:40, unit:5, title:&#x27;Short vs. long bonds when yields rise&#x27;, calc:true,
   stem:`Consider two Bund ETFs: a short one with modified duration D* ≈ 2 and a long one with D* ≈ 18. Over a year, yields rise by 0.8 percentage points for both. Use the duration rule and ignore coupon income. Which statements are correct?`,
   options:[`The short ETF loses about 1.6%.`,
     `The long ETF loses about 14.4%.`,
@@ -11348,7 +11405,7 @@ const MC = [
     `The rule is symmetric: +18 × 0.8% = +14.4%. (Convexity makes the true gain slightly larger.)`,
     `AAA refers to &lt;b&gt;default&lt;/b&gt; risk. Interest-rate risk remains, and long bonds carry a lot of it.`] },
 
-{ id:37, unit:5, title:&#x27;Bonds in the news&#x27;,
+{ id:41, unit:5, title:&#x27;Bonds in the news&#x27;,
   stem:`Which statements are correct?`,
   options:[`If an ECB rate hike is fully expected, bond prices may barely move on the day it is announced.`,
     `All else equal, a higher starting yield gives bondholders a bigger cushion against price losses.`,
@@ -11362,7 +11419,7 @@ const MC = [
     `A wider spread means investors demand more compensation, so they see Italy as &lt;i&gt;more&lt;/i&gt; risky.`,
     `Equal yields across maturities make a &lt;i&gt;flat&lt;/i&gt; curve. Inverted means short-term yields are &lt;i&gt;above&lt;/i&gt; long-term yields, as in July 2023 (3-month 5.44% vs. 10-year 3.86%).`] },
 
-{ id:38, unit:5, title:&#x27;Holding-period return and coupons&#x27;, calc:true,
+{ id:42, unit:5, title:&#x27;Holding-period return and coupons&#x27;, calc:true,
   stem:`You buy two bonds for €1,000 each. Bond A pays an annual coupon of €50, bond B a coupon of €20. After one year yields have risen; assume both bonds can now be sold for €960 (just after the coupon is paid). Which statements are correct?`,
   options:[`The HPR of bond A is +1%.`,
     `The HPR of bond B is −2%.`,
@@ -11376,7 +11433,7 @@ const MC = [
     `HPR = (coupon + price change) / purchase price. The coupon is a key part of the return.`,
     `(50 + 0) / 1,000 = 5%, the coupon rate.`] },
 
-{ id:39, unit:5, title:&#x27;Duration sank a bank (SVB, 2023)&#x27;, calc:true,
+{ id:43, unit:5, title:&#x27;Duration sank a bank (SVB, 2023)&#x27;, calc:true,
   stem:`At the end of 2022, Silicon Valley Bank held $91.3 bn of long-term US government and government-backed bonds with a duration of 6.2 years. Its shareholders’ equity was $16.0 bn. During 2022 the 10-year US yield rose by 2.36 percentage points. Use the duration rule. Which statements are correct?`,
   options:[`The bonds lost about 14.6% of their value.`,
     `The estimated loss is about $13 bn.`,
@@ -11390,7 +11447,7 @@ const MC = [
     `−2 × 2.36% = −4.72%, and 4.72% × $91.3 bn ≈ &lt;b&gt;$4.3 bn&lt;/b&gt;: duration scales the loss.`,
     `$13.4 bn is below $16.0 bn, although close. (The actual loss of about $15 bn came even closer.)`] },
 
-{ id:40, unit:5, title:&#x27;Strategy’s convertible bond as a zero&#x27;, calc:true,
+{ id:44, unit:5, title:&#x27;Strategy’s convertible bond as a zero&#x27;, calc:true,
   stem:`Strategy (formerly MicroStrategy) has a 0% convertible bond. Investors can demand repayment of 100 on 1 June 2028, 1.47 years after 14 December 2026, when the bond trades at 85.90. The conversion price is $672.40 per share, the share price $60.16, and S&amp;amp;P rates Strategy B−. A US government bond of similar maturity yields about 4.7%. Which statements are correct?`,
   options:[`Treated as a zero-coupon bond, its yield is about 10.9% per year.`,
     `Its spread over the US government is about 6.2 percentage points.`,
@@ -11404,7 +11461,21 @@ const MC = [
     `A yield is the return you get &lt;i&gt;if&lt;/i&gt; every payment arrives. Default would lower the realized return.`,
     `A higher price means a &lt;i&gt;lower&lt;/i&gt; yield: (100 / 92)&lt;sup&gt;1/1.47&lt;/sup&gt; − 1 ≈ 5.8%. The bond seesaw works in both directions.`] },
 
-{ id:41, unit:6, title:&#x27;Treynor–Black vs. Black–Litterman&#x27;,
+{ id:45, unit:5, title:&#x27;Exam-style: a premium bond over one year&#x27;, calc:true,
+  stem:`A 2-year bond has a face value of €1,000 and a 6% annual coupon. The market yield is 4%. You buy the bond today and plan to sell it after one year, just after the first coupon is paid. Which statements are correct?`,
+  options:[&#x27;Because the bond’s price falls over the year, you lose money even if the yield stays at 4%.&#x27;,
+    &#x27;The price today is about €1,037.72, above face value, because the coupon rate is above the yield.&#x27;,
+    &#x27;If the yield rises to 5% just before you sell, your holding-period return is negative.&#x27;,
+    &#x27;If the yield stays at 4%, the price after one year is about €1,019.23, and your holding-period return is 4%.&#x27;,
+    &#x27;A 2-year bond of the same issuer with a 4% coupon would trade above €1,037.72, because its coupons are smaller and therefore less risky.&#x27;],
+  answers:[1,3],
+  why:[&#x27;The price falls (pull-to-par), but you also receive the €60 coupon: HPR = (60 + 1,019.23 − 1,037.72) / 1,037.72 = +4%.&#x27;,
+    &#x27;P = 60 / 1.04 + 1,060 / 1.04&lt;sup&gt;2&lt;/sup&gt; = 57.69 + 980.03 = &lt;b&gt;€1,037.72&lt;/b&gt;.&#x27;,
+    &#x27;Price after one year at 5%: 1,060 / 1.05 = €1,009.52. HPR = (60 + 1,009.52 − 1,037.72) / 1,037.72 ≈ &lt;b&gt;+3.1%&lt;/b&gt;. The coupon more than covers the price drop.&#x27;,
+    &#x27;One year later: 1,060 / 1.04 = &lt;b&gt;€1,019.23&lt;/b&gt;. HPR = (60 + 1,019.23 − 1,037.72) / 1,037.72 = 41.51 / 1,037.72 = &lt;b&gt;4%&lt;/b&gt;: with an unchanged yield, you earn the yield.&#x27;,
+    &#x27;With a coupon equal to the yield, the bond trades at par, &lt;b&gt;€1,000&lt;/b&gt;. Lower coupons mean a lower price, not a higher one.&#x27;] },
+
+{ id:46, unit:6, title:&#x27;Treynor–Black vs. Black–Litterman&#x27;,
   stem:&#x27;Which statements are correct?&#x27;,
   options:[&#x27;Treynor–Black is primarily a security-selection model based on alphas.&#x27;,
     &#x27;In TB, securities with higher residual variance receive lower active weight, all else equal.&#x27;,
@@ -11418,7 +11489,7 @@ const MC = [
     &#x27;The view-uncertainty matrix Ω expresses how confident the investor is in each view.&#x27;,
     &#x27;Usually the opposite: TB weights can be extreme, while BL was designed to give more stable weights.&#x27;] },
 
-{ id:42, unit:6, title:&#x27;Hedging vs. diversification&#x27;,
+{ id:47, unit:6, title:&#x27;Hedging vs. diversification&#x27;,
   stem:&#x27;Which statements are correct?&#x27;,
   options:[&#x27;Diversification mainly reduces idiosyncratic risk via imperfect correlations.&#x27;,
     &#x27;Diversification can reduce exposure to some common factors, but does not automatically eliminate market beta.&#x27;,
@@ -11431,7 +11502,7 @@ const MC = [
     &#x27;Hedging lowers risk and usually gives up some expected return (and costs money).&#x27;,
     &#x27;Shorting index futures lowers the portfolio’s beta.&#x27;] },
 
-{ id:43, unit:6, title:&#x27;Hedging a portfolio with index futures&#x27;, calc:true,
+{ id:48, unit:6, title:&#x27;Hedging a portfolio with index futures&#x27;, calc:true,
   stem:`You manage a portfolio worth $1,000,000 with a beta of 1.2. The S&amp;amp;P 500 index is at 1,000 and you expect a market decline of 2.5%. You hedge with S&amp;amp;P 500 futures (multiplier 250). Which statements are correct?`,
   options:[&#x27;The expected loss in the passive portfolio due to the market decline is $25,000.&#x27;,
     &#x27;To hedge the portfolio against a market decline, you should take a short position in S&amp;amp;P 500 futures.&#x27;,
@@ -11445,7 +11516,7 @@ const MC = [
     &#x27;The short futures lose when the market rises. That loss offsets the portfolio’s gain: a hedge removes both the downside and the upside.&#x27;,
     &#x27;N = 1 × 1,000,000 / 250,000 = &lt;b&gt;4&lt;/b&gt;.&#x27;] },
 
-{ id:44, unit:6, title:&#x27;Treynor–Black: active portfolio&#x27;, calc:true,
+{ id:49, unit:6, title:&#x27;Treynor–Black: active portfolio&#x27;, calc:true,
   stem:`Following the Treynor–Black framework, you consider adding a single-stock active portfolio to a passive market benchmark. The active portfolio has beta β&lt;sub&gt;A&lt;/sub&gt; = 1.2 and residual (idiosyncratic) variance σ&lt;sub&gt;ε,A&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt; = 1%. The market’s standard deviation is σ&lt;sub&gt;M&lt;/sub&gt; = 20%. Which statements are correct?`,
   options:[&#x27;In Treynor–Black, the optimal active portfolio maximizes alpha per unit of idiosyncratic risk.&#x27;,
     &#x27;A higher beta increases the Sharpe-ratio gain from adding the active portfolio.&#x27;,
@@ -11457,7 +11528,21 @@ const MC = [
     &#x27;The gain is S&lt;sub&gt;P&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt; = S&lt;sub&gt;M&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt; + IR&lt;sub&gt;A&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt;, which depends only on the information ratio. Beta only adjusts the weight (w* = w&lt;sup&gt;0&lt;/sup&gt; / [1 + (1 − β)w&lt;sup&gt;0&lt;/sup&gt;]), because the market exposure can be offset with the passive portfolio.&#x27;,
     &#x27;The relevant measure is the &lt;b&gt;information ratio&lt;/b&gt; α / σ&lt;sub&gt;ε&lt;/sub&gt;, not the Sharpe ratio.&#x27;,
     &#x27;σ&lt;sub&gt;A&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt; = β&lt;sup&gt;2&lt;/sup&gt;σ&lt;sub&gt;M&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt; + σ&lt;sub&gt;ε&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt; = 1.44 × 0.04 + 0.01 = 0.0676, so σ&lt;sub&gt;A&lt;/sub&gt; = &lt;b&gt;26.0%&lt;/b&gt;, not 24.2%.&#x27;,
-    &#x27;S&lt;sub&gt;P&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt; = S&lt;sub&gt;M&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt; + IR&lt;sub&gt;A&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt;: the gain comes only from the information ratio.&#x27;] }
+    &#x27;S&lt;sub&gt;P&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt; = S&lt;sub&gt;M&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt; + IR&lt;sub&gt;A&lt;/sub&gt;&lt;sup&gt;2&lt;/sup&gt;: the gain comes only from the information ratio.&#x27;] },
+
+{ id:50, unit:6, title:&#x27;Exam-style: hedging out beta to keep alpha&#x27;, calc:true,
+  stem:`A manager runs a €5,000,000 portfolio with β = 1.2. She forecasts an alpha of 2% per year, and the residual (firm-specific) standard deviation is 8%. The risk-free rate is 2% and the expected market return is 7%. She hedges the market risk with index futures: the index is at 5,000 and the multiplier is €10. Which statements are correct?`,
+  options:[&#x27;After the hedge, the position has no risk left.&#x27;,
+    &#x27;For a full hedge she sells 120 futures contracts.&#x27;,
+    &#x27;The hedge changes the portfolio’s alpha.&#x27;,
+    &#x27;Without the hedge, the expected return of the portfolio is 8%.&#x27;,
+    &#x27;The expected return of the hedged position is about 4%: the risk-free rate plus the alpha.&#x27;],
+  answers:[1,4],
+  why:[&#x27;The futures remove only market (systematic) risk. The firm-specific risk of 8% remains: that is the risk she takes to earn the alpha.&#x27;,
+    &#x27;One contract covers 5,000 × €10 = €50,000. N = β × V / (index × multiplier) = 1.2 × 5,000,000 / 50,000 = &lt;b&gt;120&lt;/b&gt; contracts, sold short.&#x27;,
+    &#x27;The hedge changes beta (to about 0), not alpha. That is the point: keep the stock-picking return and drop the market exposure.&#x27;,
+    &#x27;CAPM return 2% + 1.2 × (7% − 2%) = 8%, plus the alpha of 2%: &lt;b&gt;10%&lt;/b&gt;. 8% forgets the alpha.&#x27;,
+    &#x27;With β ≈ 0, the market part of the return drops out and the position earns r&lt;sub&gt;f&lt;/sub&gt; + α = 2% + 2% = &lt;b&gt;4%&lt;/b&gt;.&#x27;] }
 ];
 
 &lt;/script&gt;
